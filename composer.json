@@ -19,7 +19,7 @@
     "tobimori/kirby-seo": "^3.0.0-rc.1",
     "getkirby/staticache": "^3.0",
     "spatie/schema-org": "^5.0",
-    "slothiestudio/kirby-consent": "^1.2"
+    "slothiestudio/kirby-consent": "^1.3"
   },
   "config": {
     "allow-plugins": {

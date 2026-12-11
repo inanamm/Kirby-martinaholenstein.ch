@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b53af185baed1881ea9b29b1d98fc04d",
+    "content-hash": "b0af58ff248fff67cc914f34910c2b1c",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -968,16 +968,16 @@
         },
         {
             "name": "slothiestudio/kirby-consent",
-            "version": "v1.2.0",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/slothiestudio/kirby-consent",
-                "reference": "1cf645b350a5cee7f2993daccf7b2769c70103de"
+                "reference": "a082fa66aca8f3340d0c78c59f60c6dafdf01925"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/slothiestudio/kirby-consent/zipball/1cf645b350a5cee7f2993daccf7b2769c70103de",
-                "reference": "1cf645b350a5cee7f2993daccf7b2769c70103de",
+                "url": "https://api.github.com/repos/slothiestudio/kirby-consent/zipball/a082fa66aca8f3340d0c78c59f60c6dafdf01925",
+                "reference": "a082fa66aca8f3340d0c78c59f60c6dafdf01925",
                 "shasum": ""
             },
             "require": {
@@ -1007,7 +1007,7 @@
                 "kirby-plugin",
                 "privacy"
             ],
-            "time": "2026-12-11T14:24:20+00:00"
+            "time": "2026-12-11T15:10:17+00:00"
         },
         {
             "name": "spatie/schema-org",
