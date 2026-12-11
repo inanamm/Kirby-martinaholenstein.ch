@@ -5,6 +5,9 @@ permissions:
     panel: true
     system: false
     users: false
+    # The cookie banner's Consent-Check view (kirby-consent). Without this
+    # access, the site's cookie banner tab is hidden too (site-helpers).
+    consent-check: false
   pages:
     create: true
     changeSlug: true

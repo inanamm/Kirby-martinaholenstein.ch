@@ -1,0 +1,14 @@
+title: Projects
+icon: folder
+
+tabs:
+  content:
+    label: Content
+    icon: text
+    sections:
+      projects: sections/projects
+
+  seo: seo/page
+
+options:
+  extends: options/fixed
