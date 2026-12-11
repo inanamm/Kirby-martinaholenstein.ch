@@ -35,6 +35,17 @@ return [
         ],
     ],
 
+    // Named thumb sizes. hover: the project image on the home page (350px
+    // wide in main.css), resized instead of the original
+    'thumbs' => [
+        'presets' => [
+            'hover' => [
+                'width' => 900,
+                'format' => 'webp',
+            ],
+        ],
+    ],
+
     'panel' => [
         'favicon' => [
             [
