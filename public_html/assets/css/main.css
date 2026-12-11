@@ -250,3 +250,36 @@ p {
         align-items: baseline;
     }
 }
+
+/* Consent banner (slothiestudio/kirby-consent): fit it into the site with its
+   CSS variables. Plain rules here win over the plugin's layered CSS. */
+.consent-banner {
+    --consent-bg: white;
+    --consent-color: green;
+    --consent-radius: 0;
+    --consent-shadow: none;
+    --consent-padding: 1rem;
+    --consent-offset: 0.5rem;
+    --consent-button-radius: 0;
+    --consent-button-hover-bg: green;
+    --consent-button-hover-color: white;
+
+    /* _reset.css sets margin, padding, border and line-height on aside, div
+       and p, and it isn't in a layer, so it beats the plugin's spacing: set it
+       again here. */
+    padding: var(--consent-padding);
+    border: 1px solid green;
+    line-height: 1.3;
+}
+
+.consent-banner__title {
+    margin-bottom: 0.5rem;
+}
+
+.consent-banner__text a {
+    text-decoration: underline;
+}
+
+.consent-banner__actions {
+    margin-top: 1rem;
+}

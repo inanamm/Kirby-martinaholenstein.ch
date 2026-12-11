@@ -13,8 +13,4 @@
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
-    <?php if (option('analytics')): ?>
-        <script defer src="https://cloud.umami.is/script.js" data-website-id="b7267b35-a872-4630-9954-c41868867eb2"></script>
-    <?php endif ?>
-
 </head>
