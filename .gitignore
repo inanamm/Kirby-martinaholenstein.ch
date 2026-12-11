@@ -57,8 +57,16 @@ node_modules
 # ---------------
 
 /site/plugins/*
+# Own plugin, in the repo
+!/site/plugins/site-helpers
 
 # License
 # ---------------
 
 /site/config/.license
+
+# Server-only secrets (content.salt, cookie.key)
+/site/config/env.php
+
+# Lighthouse CI
+/.lighthouseci/

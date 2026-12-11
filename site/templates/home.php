@@ -27,7 +27,7 @@
                     <a href="<?= $item->url() ?>" class="listItemSubtitle">
                         <?= $item->subtitle() ?>
                     </a>
-                    <div class="hover-image" data-image="<?= $item->image()?->url() ?>"></div>
+                    <div class="hover-image" data-image="<?= $item->image()?->thumb('hover')->url() ?>"></div>
                 </li>
             <?php endforeach ?>
             <li>

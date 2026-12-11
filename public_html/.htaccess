@@ -48,3 +48,12 @@ AddOutputFilterByType DEFLATE application/json
 AddOutputFilterByType DEFLATE application/javascript
 AddOutputFilterByType DEFLATE application/x-javascript
 </IfModule>
+
+# Let browsers keep media files (images and their resized versions) for a
+# year. Their addresses change with their content (a hash and timestamp in
+# /media/), so a new version is a new file and nothing goes stale. Not for
+# /assets: main.css keeps its address when it changes.
+# Successful responses only: a missing file isn't cached.
+<IfModule mod_headers.c>
+Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/media/# && %{REQUEST_STATUS} == 200"
+</IfModule>
