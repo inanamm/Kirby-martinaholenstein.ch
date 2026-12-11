@@ -10,3 +10,4 @@ tabs:
       projects: sections/projects
 
   seo: seo/site
+  consent: consent/tab

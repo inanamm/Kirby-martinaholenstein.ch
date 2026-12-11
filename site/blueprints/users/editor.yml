@@ -3,7 +3,7 @@ title: Editor
 permissions:
   access:
     panel: true
-    settings: false
+    system: false
     users: false
   pages:
     create: true

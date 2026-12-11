@@ -6,6 +6,7 @@
 <?php snippet('head') ?>
 
 <body id="landing-page">
+    <?php snippet('consent/banner') ?>
     <header>
         <nav>
             <a href="<?= $pages->get('about')->url() ?>">

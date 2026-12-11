@@ -1,8 +1,18 @@
 <?php
 
 return [
-    // Turned on per domain, see config.martinaholenstein.ch.php
-    'analytics' => false,
+    // Umami behind a consent banner (slothiestudio/kirby-consent), turned on
+    // per domain, see config.martinaholenstein.ch.php.
+    // data-domains: Umami only reports visits on martinaholenstein.ch, so
+    // preview and localhost send nothing even after consent.
+    'slothiestudio.consent.scripts' => [
+        [
+            'src' => 'https://cloud.umami.is/script.js',
+            'defer' => true,
+            'data-website-id' => 'b7267b35-a872-4630-9954-c41868867eb2',
+            'data-domains' => 'martinaholenstein.ch',
+        ],
+    ],
     'tobimori.seo.robots.index' => false,
 
     // German (default, at /) and English (/en), see site/languages

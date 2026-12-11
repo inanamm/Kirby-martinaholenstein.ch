@@ -6,6 +6,7 @@
 <?php snippet('head') ?>
 
 <body class="project-page">
+    <?php snippet('consent/banner') ?>
     <div class="textoben">
 
         <?php snippet('projectHeader') ?>
