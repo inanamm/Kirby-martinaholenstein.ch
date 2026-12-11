@@ -63,6 +63,12 @@ a:hover {
     font-size: 1.25rem;
 }
 
+/* Keep the header's first lines clear of the switcher (about 3em at 1.25rem
+   wide), so long titles wrap before it instead of running underneath */
+header nav {
+    padding-right: 4.5rem;
+}
+
 #about-page header .language-switcher a {
     display: inline;
     font-size: inherit;
@@ -86,6 +92,11 @@ p {
 
 #landing-page header nav {
     width: fit-content;
+}
+
+/* The site title wraps between words only, never "vi-sual" */
+#landing-page header h1 {
+    hyphens: none;
 }
 
 .projektliste {
@@ -282,4 +293,13 @@ p {
 
 .consent-banner__actions {
     margin-top: 1rem;
+}
+
+/* Phones: the plugin shows the banner across the full width at the bottom.
+   Keep the same distance to the screen edges as on larger screens
+   (--consent-offset). 64rem is the plugin's breakpoint. */
+@media only screen and (max-width: 63.99rem) {
+    .consent-banner {
+        inset: auto var(--consent-offset) var(--consent-offset);
+    }
 }
