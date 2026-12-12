@@ -968,16 +968,16 @@
         },
         {
             "name": "slothiestudio/kirby-consent",
-            "version": "v1.3.4",
+            "version": "v1.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/slothiestudio/kirby-consent",
-                "reference": "d6a9ba25d1d5572c361a36b481d9ba99de378e7c"
+                "reference": "8f1f1da413647b24e99db344489ff642e1fd895b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/slothiestudio/kirby-consent/zipball/d6a9ba25d1d5572c361a36b481d9ba99de378e7c",
-                "reference": "d6a9ba25d1d5572c361a36b481d9ba99de378e7c",
+                "url": "https://api.github.com/repos/slothiestudio/kirby-consent/zipball/8f1f1da413647b24e99db344489ff642e1fd895b",
+                "reference": "8f1f1da413647b24e99db344489ff642e1fd895b",
                 "shasum": ""
             },
             "require": {
@@ -1007,7 +1007,7 @@
                 "kirby-plugin",
                 "privacy"
             ],
-            "time": "2026-12-12T17:23:45+00:00"
+            "time": "2026-12-12T18:12:19+00:00"
         },
         {
             "name": "spatie/schema-org",
