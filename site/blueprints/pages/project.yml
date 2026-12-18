@@ -1,4 +1,28 @@
 title: Project Page
+icon: image
+
+fields:
+  subtitle:
+    label: Data
+    help: 00.00 GB — 0.00 KG
+    type: text
+    width: 1/2
+    required: true
+    translate: false
+  speed:
+    label: Speed
+    type: number
+    help: Speed of the landing page animation
+    width: 1/2
+    default: 0.75
+    translate: false
+  text:
+    label: Project description
+    type: writer
+  info:
+    label: Info
+    help: Where — year, mentoring
+    type: writer
 
 tabs:
   content:
@@ -7,36 +31,21 @@ tabs:
     columns:
       main:
         width: 2/3
-        sections:
-          fields:
-            type: fields
-            fields:
-              subtitle:
-                label: Data
-                help: 00.00 GB — 0.00 KG
-                type: text
-                width: 1/2
-                required: true
-                translate: false
-              speed: 
-                type: number
-                help: speed of the landing page animation
-                width: 1/2
-                default: 0.75
-                translate: false
-              text:
-                label: Project description
-                type: writer
-              info:
-                help: where — year, mentoring
-                type: writer
-
+        fields:
+          - subtitle
+          - speed
+          - text
+          - info
       sidebar:
+        sticky: true
         width: 1/3
         sections:
           images:
+            label: Images
             type: files
             layout: list
+            template: default
+            help: The first image appears on hover on the home page
             image:
               back: black
 

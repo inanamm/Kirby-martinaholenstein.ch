@@ -1,0 +1,79 @@
+name: Lighthouse
+
+# Lighthouse on a freshly deployed site, on phone and desktop, called by
+# preview.yml and live.yml after their deploy. The reports are in the run's
+# artifacts; the scores, compared with the previous deploy, in its summary.
+
+on:
+  workflow_call:
+    inputs:
+      url:
+        description: The site's address, without a trailing slash
+        type: string
+        required: true
+      workflow:
+        description: The calling workflow's file, to find its previous run
+        type: string
+        required: true
+    secrets:
+      auth:
+        description: '"user:password" for HTTP auth (folder protection), if the site has one'
+        required: false
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # To download the previous run's results
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [mobile, desktop]
+    env:
+      # None of these start with LHCI_: LHCI reads those as its own options
+      LIGHTHOUSE_CLI: npx --yes -p @lhci/cli@0.17.0 -p puppeteer@26.1.0 lhci
+      LIGHTHOUSE_CONFIG: .github/lighthouse/lighthouserc.cjs
+      LIGHTHOUSE_URL: ${{ inputs.url }}
+      LIGHTHOUSE_AUTH: ${{ secrets.auth }}
+      LIGHTHOUSE_FORM_FACTOR: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Run Lighthouse
+        run: |
+          $LIGHTHOUSE_CLI collect --config=$LIGHTHOUSE_CONFIG
+          # The error page answers 404, which Lighthouse only audits with
+          # ignoreStatusCode. In its own pass, so it stays off for the other pages.
+          $LIGHTHOUSE_CLI collect --config=$LIGHTHOUSE_CONFIG --additive \
+            --url=$LIGHTHOUSE_URL/diese-seite-gibt-es-nicht \
+            --settings.ignoreStatusCode=true
+      - name: Check results
+        run: $LIGHTHOUSE_CLI assert --config=$LIGHTHOUSE_CONFIG
+      - name: Save reports
+        if: always()
+        run: $LIGHTHOUSE_CLI upload --config=$LIGHTHOUSE_CONFIG
+      # The latest earlier run of this workflow that has results for this form factor
+      - name: Download previous results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh run list --workflow "${{ inputs.workflow }}" --branch "${{ github.ref_name }}" --limit 10 \
+              --json databaseId -q '.[].databaseId'); do
+            [ "$id" = "${{ github.run_id }}" ] && continue
+            gh run download "$id" -n "lighthouse-${{ matrix.preset }}" -D .lighthouseci/previous 2>/dev/null && break
+          done
+          true
+      - name: Scores to the summary
+        if: always()
+        run: node .github/lighthouse/summary.cjs .lighthouseci/reports ${{ matrix.preset }} .lighthouseci/previous
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.preset }}
+          path: .lighthouseci/reports
+          if-no-files-found: ignore
