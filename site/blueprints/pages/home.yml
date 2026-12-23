@@ -1,0 +1,20 @@
+title: Home
+icon: home
+
+fields:
+  info:
+    label: false
+    type: info
+    text: The home page lists the projects. Edit them under Site → Projects.
+
+tabs:
+  content:
+    label: Content
+    icon: text
+    fields:
+      - info
+
+  seo: seo/page
+
+options:
+  extends: options/fixed

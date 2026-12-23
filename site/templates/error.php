@@ -6,6 +6,7 @@
 <?php snippet('head') ?>
 
 <body id="about-page">
+    <?php snippet('consent/banner') ?>
     <header>
         <nav>
             <a href="<?= $site->url() ?>"><?= $site->title() ?></a>
