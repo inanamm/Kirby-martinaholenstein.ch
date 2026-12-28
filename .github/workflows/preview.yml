@@ -13,6 +13,10 @@ jobs:
     with:
       environment: preview
       php-version: "8.4"
+      # Server-only secrets (content.salt, cookie.key), created on the server:
+      # never in the repo, and kept when deploying
+      exclude: |
+        /site/config/env.php
     # Passed by name: secrets: inherit doesn't work across organizations.
     secrets:
       SERVER_URL: ${{ secrets.SERVER_URL }}
@@ -21,3 +25,15 @@ jobs:
       PASSWORD: ${{ secrets.PASSWORD }}
       SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
       SSH_FINGERPRINT: ${{ secrets.SSH_FINGERPRINT }}
+
+  # Lighthouse on the freshly deployed site (see lighthouse.yml)
+  lighthouse:
+    needs: deploy
+    uses: ./.github/workflows/lighthouse.yml
+    permissions:
+      contents: read
+      # To download the previous run's results
+      actions: read
+    with:
+      url: https://preview.martinaholenstein.ch
+      workflow: preview.yml

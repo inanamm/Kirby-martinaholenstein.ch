@@ -1,0 +1,9 @@
+# Pages that exist once: can't be deleted, moved, duplicated, renamed or unpublished
+changeTemplate: false
+changeTitle: true
+update: true
+delete: false
+changeStatus: false
+changeSlug: false
+move: false
+duplicate: false

@@ -1,7 +1,6 @@
 <?php
 
-(function /* staticache */ ()
-{
+(function /* staticache */ () {
     // same folder as the Staticache root in site/config/config.php
     $root = __DIR__ . '/static';
 
